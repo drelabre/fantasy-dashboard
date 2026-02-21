@@ -1,0 +1,238 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-cyan: #00f5ff;
+  --color-plasma: #ff6b35;
+  --color-neural: #a855f7;
+  --color-quantum: #10b981;
+  --color-alert: #ef4444;
+  --color-amber: #f59e0b;
+  --color-bg-deep: #020408;
+  --color-bg-panel: #040d14;
+  --color-bg-card: #071624;
+  --color-border: rgba(0, 245, 255, 0.15);
+  --color-border-bright: rgba(0, 245, 255, 0.4);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--color-bg-deep);
+}
+
+/* Scanline overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 245, 255, 0.015) 2px,
+    rgba(0, 245, 255, 0.015) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: var(--color-bg-deep); }
+::-webkit-scrollbar-thumb { background: rgba(0, 245, 255, 0.3); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(0, 245, 255, 0.6); }
+
+/* Glow text utilities */
+.glow-cyan { text-shadow: 0 0 10px var(--color-cyan), 0 0 20px var(--color-cyan); }
+.glow-plasma { text-shadow: 0 0 10px var(--color-plasma), 0 0 20px var(--color-plasma); }
+.glow-neural { text-shadow: 0 0 10px var(--color-neural), 0 0 20px var(--color-neural); }
+.glow-quantum { text-shadow: 0 0 10px var(--color-quantum), 0 0 20px var(--color-quantum); }
+.glow-amber { text-shadow: 0 0 10px var(--color-amber), 0 0 20px var(--color-amber); }
+
+/* Glow box utilities */
+.box-glow-cyan { box-shadow: 0 0 15px rgba(0, 245, 255, 0.2), inset 0 0 10px rgba(0, 245, 255, 0.05); }
+.box-glow-plasma { box-shadow: 0 0 15px rgba(255, 107, 53, 0.2), inset 0 0 10px rgba(255, 107, 53, 0.05); }
+.box-glow-neural { box-shadow: 0 0 15px rgba(168, 85, 247, 0.2), inset 0 0 10px rgba(168, 85, 247, 0.05); }
+.box-glow-quantum { box-shadow: 0 0 15px rgba(16, 185, 129, 0.2), inset 0 0 10px rgba(16, 185, 129, 0.05); }
+.box-glow-alert { box-shadow: 0 0 20px rgba(239, 68, 68, 0.3), inset 0 0 15px rgba(239, 68, 68, 0.08); }
+
+/* Panel base */
+.panel {
+  background: var(--color-bg-panel);
+  border: 1px solid var(--color-border);
+  position: relative;
+  overflow: hidden;
+}
+
+.panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 245, 255, 0.03) 0%,
+    transparent 50%,
+    rgba(168, 85, 247, 0.02) 100%
+  );
+  pointer-events: none;
+}
+
+/* Corner decorations */
+.corner-tl::before,
+.corner-br::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+}
+.corner-tl::before {
+  top: 0; left: 0;
+  border-top: 1px solid var(--color-cyan);
+  border-left: 1px solid var(--color-cyan);
+}
+.corner-br::after {
+  bottom: 0; right: 0;
+  border-bottom: 1px solid var(--color-cyan);
+  border-right: 1px solid var(--color-cyan);
+}
+
+/* Range slider styling */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  width: 100%;
+}
+
+input[type="range"]::-webkit-slider-track {
+  background: rgba(0, 245, 255, 0.1);
+  height: 3px;
+  border-radius: 2px;
+  border: 1px solid rgba(0, 245, 255, 0.2);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--color-cyan);
+  border: 2px solid rgba(0, 245, 255, 0.5);
+  box-shadow: 0 0 8px var(--color-cyan);
+  margin-top: -6px;
+}
+
+input[type="range"].plasma-slider::-webkit-slider-track {
+  background: rgba(255, 107, 53, 0.1);
+  border-color: rgba(255, 107, 53, 0.2);
+}
+input[type="range"].plasma-slider::-webkit-slider-thumb {
+  background: var(--color-plasma);
+  border-color: rgba(255, 107, 53, 0.5);
+  box-shadow: 0 0 8px var(--color-plasma);
+}
+
+input[type="range"].neural-slider::-webkit-slider-track {
+  background: rgba(168, 85, 247, 0.1);
+  border-color: rgba(168, 85, 247, 0.2);
+}
+input[type="range"].neural-slider::-webkit-slider-thumb {
+  background: var(--color-neural);
+  border-color: rgba(168, 85, 247, 0.5);
+  box-shadow: 0 0 8px var(--color-neural);
+}
+
+input[type="range"].quantum-slider::-webkit-slider-track {
+  background: rgba(16, 185, 129, 0.1);
+  border-color: rgba(16, 185, 129, 0.2);
+}
+input[type="range"].quantum-slider::-webkit-slider-thumb {
+  background: var(--color-quantum);
+  border-color: rgba(16, 185, 129, 0.5);
+  box-shadow: 0 0 8px var(--color-quantum);
+}
+
+input[type="range"].amber-slider::-webkit-slider-track {
+  background: rgba(245, 158, 11, 0.1);
+  border-color: rgba(245, 158, 11, 0.2);
+}
+input[type="range"].amber-slider::-webkit-slider-thumb {
+  background: var(--color-amber);
+  border-color: rgba(245, 158, 11, 0.5);
+  box-shadow: 0 0 8px var(--color-amber);
+}
+
+/* Animated data grid lines */
+.grid-lines {
+  background-image:
+    linear-gradient(rgba(0, 245, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 245, 255, 0.05) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+/* Hex clip path */
+.hex {
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+
+/* Blinking cursor */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.cursor-blink::after {
+  content: '█';
+  animation: blink 1s step-start infinite;
+  font-size: 0.75em;
+  margin-left: 2px;
+}
+
+/* Rotating border */
+@keyframes rotateBorder {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Warp ring animation */
+@keyframes warpPulse {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+.warp-ring {
+  animation: warpPulse 1.5s ease-out infinite;
+}
+
+/* Alert flash */
+@keyframes alertFlash {
+  0%, 100% { background-color: transparent; }
+  50% { background-color: rgba(239, 68, 68, 0.1); }
+}
+.alert-flash {
+  animation: alertFlash 0.8s ease-in-out infinite;
+}
+
+/* Flowing data line */
+@keyframes flowRight {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+.flow-right {
+  animation: flowRight 2s linear infinite;
+}
+
+/* Node pulse */
+@keyframes nodePulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 4px currentColor; }
+  50% { transform: scale(1.3); box-shadow: 0 0 12px currentColor; }
+}
